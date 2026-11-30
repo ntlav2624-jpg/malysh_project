@@ -54,6 +54,9 @@ from malysh_system.joint_choice import (
 from malysh_system.observer_field_adapter import (
     observe_context as observe_observer_field,
 )
+from malysh_system.observer_field_reobservation import (
+    run_bounded_reobservation,
+)
 from malysh_system.protocols import OrganResult
 from malysh_system.swarm_omni import integrate_swarm_omni
 from malysh_system.thought_cycle import observe_o345
@@ -957,6 +960,186 @@ class MalyshThinkingCycle:
             interlayer_result.data,
         )
 
+        # OBSERVER_FIELD_REOBSERVATION_CYCLE_V1
+        #
+        # JointChoice may preserve a safe internal request for one
+        # additional Observer Field pass. The second pass is bounded,
+        # cannot recurse, cannot execute externally and cannot modify
+        # canonical or Human Layer state.
+        reobservation_canonical_before = deepcopy(
+            self.mind.canonical
+        )
+
+        reobservation_human_before = deepcopy(
+            self.mind.human
+        )
+
+        reobservation_main_before = deepcopy(
+            self.mind.main
+        )
+
+        reobservation_possible_before = deepcopy(
+            self.mind.possible
+        )
+
+        observer_field_reobservation_result = (
+            run_bounded_reobservation(
+                observer_field_context,
+                observer_field_result,
+                joint_choice_result.data,
+                observer_count=observer_field_count,
+                seed=346,
+                bandwidth=0.08,
+            )
+        )
+
+        self.mind.observe(
+            "ObserverFieldReobservation",
+            observer_field_reobservation_result,
+        )
+
+        self.mind.reflect(
+            "OBSERVER_FIELD_REOBSERVATION",
+            {
+                "schema":
+                    observer_field_reobservation_result.get(
+                        "schema"
+                    ),
+
+                "status":
+                    observer_field_reobservation_result.get(
+                        "status"
+                    ),
+
+                "passes_used":
+                    observer_field_reobservation_result.get(
+                        "passes_used"
+                    ),
+
+                "max_additional_passes":
+                    observer_field_reobservation_result.get(
+                        "max_additional_passes"
+                    ),
+
+                "comparison":
+                    deepcopy(
+                        observer_field_reobservation_result.get(
+                            "comparison"
+                        )
+                    ),
+
+                "reasons":
+                    deepcopy(
+                        observer_field_reobservation_result.get(
+                            "reasons",
+                            [],
+                        )
+                    ),
+
+                "winner":
+                    None,
+
+                "decision_authority":
+                    False,
+
+                "automatic_execution":
+                    False,
+
+                "state_write":
+                    False,
+
+                "state_commit":
+                    False,
+
+                "canonical_write":
+                    False,
+
+                "human_layer_write":
+                    False,
+            },
+        )
+
+        # The result becomes revisable experience of the same Malysh.
+        # It is not promoted to canonical truth.
+        self.mind.remember(
+            "ObserverFieldReobservation",
+            {
+                "status":
+                    observer_field_reobservation_result.get(
+                        "status"
+                    ),
+
+                "passes_used":
+                    observer_field_reobservation_result.get(
+                        "passes_used"
+                    ),
+
+                "max_additional_passes":
+                    observer_field_reobservation_result.get(
+                        "max_additional_passes"
+                    ),
+
+                "comparison":
+                    deepcopy(
+                        observer_field_reobservation_result.get(
+                            "comparison"
+                        )
+                    ),
+
+                "reasons":
+                    deepcopy(
+                        observer_field_reobservation_result.get(
+                            "reasons",
+                            [],
+                        )
+                    ),
+
+                "revisable":
+                    True,
+
+                "canonical_claim":
+                    False,
+
+                "implementation_status":
+                    "integrated_hypothesis",
+
+                "source":
+                    "ObserverFieldReobservation",
+            },
+        )
+
+        reobservation_canonical_preserved = (
+            self.mind.canonical
+            ==
+            reobservation_canonical_before
+        )
+
+        reobservation_human_preserved = (
+            self.mind.human
+            ==
+            reobservation_human_before
+            and
+            self.mind.main
+            ==
+            reobservation_main_before
+            and
+            self.mind.possible
+            ==
+            reobservation_possible_before
+        )
+
+        if not reobservation_canonical_preserved:
+            raise RuntimeError(
+                "Observer Field re-observation modified "
+                "canonical state"
+            )
+
+        if not reobservation_human_preserved:
+            raise RuntimeError(
+                "Observer Field re-observation modified "
+                "Human Layer"
+            )
+
         # O345 may establish canonical state when explicitly
         # supplied with its scalar input. Later organs must preserve it.
         if (
@@ -1061,6 +1244,11 @@ class MalyshThinkingCycle:
             "observer_field":
                 deepcopy(
                     observer_field_result
+                ),
+
+            "observer_field_reobservation":
+                deepcopy(
+                    observer_field_reobservation_result
                 ),
 
             "cognitive_flow":
@@ -1876,6 +2064,112 @@ class MalyshThinkingCycle:
                 "observer_field_no_winner":
                     (
                         observer_field_result[
+                            "winner"
+                        ]
+                        is None
+                    ),
+
+                "observer_field_reobservation_status_valid":
+                    (
+                        observer_field_reobservation_result.get(
+                            "status"
+                        )
+                        in {
+                            "completed",
+                            "not_requested",
+                            "not_available",
+                            "degraded",
+                        }
+                    ),
+
+                "observer_field_reobservation_observed":
+                    (
+                        "ObserverFieldReobservation"
+                        in
+                        snapshot["observations"]
+                    ),
+
+                "observer_field_reobservation_reflected":
+                    (
+                        "OBSERVER_FIELD_REOBSERVATION"
+                        in
+                        snapshot["reflections"]
+                    ),
+
+                "observer_field_reobservation_remembered":
+                    (
+                        "ObserverFieldReobservation"
+                        in
+                        snapshot["experience"]
+                    ),
+
+                "observer_field_reobservation_bounded":
+                    (
+                        observer_field_reobservation_result.get(
+                            "passes_used"
+                        )
+                        <=
+                        1
+                        and
+                        observer_field_reobservation_result.get(
+                            "max_additional_passes"
+                        )
+                        ==
+                        1
+                    ),
+
+                "observer_field_reobservation_canonical_preserved":
+                    reobservation_canonical_preserved,
+
+                "observer_field_reobservation_human_preserved":
+                    reobservation_human_preserved,
+
+                "observer_field_reobservation_no_authority":
+                    (
+                        observer_field_reobservation_result[
+                            "decision_authority"
+                        ]
+                        is False
+                        and
+                        observer_field_reobservation_result[
+                            "automatic_execution"
+                        ]
+                        is False
+                        and
+                        observer_field_reobservation_result[
+                            "external_action"
+                        ]
+                        is False
+                        and
+                        observer_field_reobservation_result[
+                            "state_write"
+                        ]
+                        is False
+                        and
+                        observer_field_reobservation_result[
+                            "state_commit"
+                        ]
+                        is False
+                        and
+                        observer_field_reobservation_result[
+                            "canonical_write"
+                        ]
+                        is False
+                        and
+                        observer_field_reobservation_result[
+                            "human_layer_write"
+                        ]
+                        is False
+                        and
+                        observer_field_reobservation_result[
+                            "branch_replacement"
+                        ]
+                        is False
+                    ),
+
+                "observer_field_reobservation_no_winner":
+                    (
+                        observer_field_reobservation_result[
                             "winner"
                         ]
                         is None
