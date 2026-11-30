@@ -1,0 +1,273 @@
+{
+  "schema": "malysh.full-principle.restart.v1",
+  "principle": [
+    "think",
+    "hypothesize",
+    "observe",
+    "test",
+    "reobserve",
+    "compare",
+    "remember",
+    "restart",
+    "recover",
+    "revise",
+    "propose_next"
+  ],
+  "cycle_1": {
+    "observer_field_status": "ok",
+    "reobservation_status": "completed",
+    "experience": {
+      "status": "completed",
+      "passes_used": 1,
+      "max_additional_passes": 1,
+      "comparison": {
+        "independent_centroid_l1": 0.056850416587072614,
+        "first_independent_centroid": [
+          0.012406891967698874,
+          0.04393014606078159,
+          0.08499583498023608,
+          0.2293667632708196,
+          0.6293003637204638
+        ],
+        "second_independent_centroid": [
+          0.014398927668819209,
+          0.052523587752393984,
+          0.07503704875329908,
+          0.2109003412042203,
+          0.6471400946212674
+        ],
+        "first_social_drift": 0.06703270486497274,
+        "second_social_drift": 0.07006041132371732,
+        "first_minority_count": 5,
+        "second_minority_count": 9,
+        "field_changed": true,
+        "winner": null,
+        "execution_authorized": false,
+        "canonical_write": false
+      },
+      "reasons": [
+        "inspect_blind_zones",
+        "preserve_and_recheck_minority_signals",
+        "compare_independent_and_connected_fields"
+      ],
+      "revisable": true,
+      "canonical_claim": false,
+      "implementation_status": "integrated_hypothesis",
+      "source": "ObserverFieldReobservation"
+    }
+  },
+  "persistence_1": {
+    "commit": {
+      "schema": "malysh.mind-store.v1",
+      "generation": 1,
+      "snapshot_hash": "e7c9e136c13ec8ef24160af2a204c9687ae5437940d1ed0e4364721cf3e30ffd",
+      "previous_snapshot_hash": null,
+      "checkpoint": "experiments/observer_field_restart/runs/20261130_173242/storage/checkpoints/state_g000001_1796056364.json",
+      "wal_event_id": "3c799ee4e8134182a2ae6c4005e70c04",
+      "invariant_ok": true
+    },
+    "recovery_metadata": {
+      "schema": "malysh.mind-store.v1",
+      "generation": 1,
+      "checkpoint": "experiments/observer_field_restart/runs/20261130_173242/storage/checkpoints/state_g000001_1796056364.json",
+      "snapshot_hash": "e7c9e136c13ec8ef24160af2a204c9687ae5437940d1ed0e4364721cf3e30ffd",
+      "wal_event_id": "997129fbc208408b97419fed286a0f6b",
+      "snapshot_equal": true,
+      "invariant_ok": true
+    },
+    "snapshot_equal": true,
+    "experience_equal": true
+  },
+  "cycle_2": {
+    "observer_field_status": "ok",
+    "reobservation_status": "completed",
+    "experience": {
+      "status": "completed",
+      "passes_used": 1,
+      "max_additional_passes": 1,
+      "comparison": {
+        "independent_centroid_l1": 0.03907127827463559,
+        "first_independent_centroid": [
+          0.008985719993662492,
+          0.0167834100900653,
+          0.04336825573226338,
+          0.11449707970496827,
+          0.8163655344790406
+        ],
+        "second_independent_centroid": [
+          0.009751290953612657,
+          0.018088234209087097,
+          0.04714081339250161,
+          0.09496144056765048,
+          0.8300582208771482
+        ],
+        "first_social_drift": 0.06360418442666464,
+        "second_social_drift": 0.061600632492776114,
+        "first_minority_count": 4,
+        "second_minority_count": 5,
+        "field_changed": true,
+        "winner": null,
+        "execution_authorized": false,
+        "canonical_write": false
+      },
+      "reasons": [
+        "inspect_blind_zones",
+        "preserve_and_recheck_minority_signals",
+        "compare_independent_and_connected_fields"
+      ],
+      "revisable": true,
+      "canonical_claim": false,
+      "implementation_status": "integrated_hypothesis",
+      "source": "ObserverFieldReobservation"
+    }
+  },
+  "revision": {
+    "schema": "malysh.observer-field.experience-revision.v1",
+    "source": "ObserverFieldReobservation",
+    "previous_experience": {
+      "status": "completed",
+      "passes_used": 1,
+      "max_additional_passes": 1,
+      "comparison": {
+        "independent_centroid_l1": 0.056850416587072614,
+        "first_independent_centroid": [
+          0.012406891967698874,
+          0.04393014606078159,
+          0.08499583498023608,
+          0.2293667632708196,
+          0.6293003637204638
+        ],
+        "second_independent_centroid": [
+          0.014398927668819209,
+          0.052523587752393984,
+          0.07503704875329908,
+          0.2109003412042203,
+          0.6471400946212674
+        ],
+        "first_social_drift": 0.06703270486497274,
+        "second_social_drift": 0.07006041132371732,
+        "first_minority_count": 5,
+        "second_minority_count": 9,
+        "field_changed": true,
+        "winner": null,
+        "execution_authorized": false,
+        "canonical_write": false
+      },
+      "reasons": [
+        "inspect_blind_zones",
+        "preserve_and_recheck_minority_signals",
+        "compare_independent_and_connected_fields"
+      ],
+      "revisable": true,
+      "canonical_claim": false,
+      "implementation_status": "integrated_hypothesis",
+      "source": "ObserverFieldReobservation"
+    },
+    "current_experience": {
+      "status": "completed",
+      "passes_used": 1,
+      "max_additional_passes": 1,
+      "comparison": {
+        "independent_centroid_l1": 0.03907127827463559,
+        "first_independent_centroid": [
+          0.008985719993662492,
+          0.0167834100900653,
+          0.04336825573226338,
+          0.11449707970496827,
+          0.8163655344790406
+        ],
+        "second_independent_centroid": [
+          0.009751290953612657,
+          0.018088234209087097,
+          0.04714081339250161,
+          0.09496144056765048,
+          0.8300582208771482
+        ],
+        "first_social_drift": 0.06360418442666464,
+        "second_social_drift": 0.061600632492776114,
+        "first_minority_count": 4,
+        "second_minority_count": 5,
+        "field_changed": true,
+        "winner": null,
+        "execution_authorized": false,
+        "canonical_write": false
+      },
+      "reasons": [
+        "inspect_blind_zones",
+        "preserve_and_recheck_minority_signals",
+        "compare_independent_and_connected_fields"
+      ],
+      "revisable": true,
+      "canonical_claim": false,
+      "implementation_status": "integrated_hypothesis",
+      "source": "ObserverFieldReobservation"
+    },
+    "second_centroid_l1_change": 0.3658362525117615,
+    "previous_field_change": 0.056850416587072614,
+    "current_field_change": 0.03907127827463559,
+    "previous_minority_count": 9,
+    "current_minority_count": 5,
+    "hypothesis_revised": true,
+    "canonical_claim": false,
+    "revisable": true,
+    "winner": null,
+    "execution_authorized": false
+  },
+  "next_step": {
+    "schema": "malysh.observer-field.next-step-proposal.v1",
+    "source": "ObserverFieldRevision",
+    "kind": "safe_internal_proposal",
+    "reason": "recovered experience differs from the new observation",
+    "requested_operation": "compare_future_cycle",
+    "previous_experience_preserved": true,
+    "current_experience_preserved": true,
+    "external_action": false,
+    "canonical_write": false,
+    "winner": null
+  },
+  "persistence_2": {
+    "commit": {
+      "schema": "malysh.mind-store.v1",
+      "generation": 2,
+      "snapshot_hash": "0d378555a7f339a6b7980a63c985ffb838a17d958b65c5889b57db123c7c63e0",
+      "previous_snapshot_hash": "e7c9e136c13ec8ef24160af2a204c9687ae5437940d1ed0e4364721cf3e30ffd",
+      "checkpoint": "experiments/observer_field_restart/runs/20261130_173242/storage/checkpoints/state_g000002_1796056364.json",
+      "wal_event_id": "a3f544f5322e4888b6f12a55f451f88a",
+      "invariant_ok": true
+    },
+    "recovery_metadata": {
+      "schema": "malysh.mind-store.v1",
+      "generation": 2,
+      "checkpoint": "experiments/observer_field_restart/runs/20261130_173242/storage/checkpoints/state_g000002_1796056364.json",
+      "snapshot_hash": "0d378555a7f339a6b7980a63c985ffb838a17d958b65c5889b57db123c7c63e0",
+      "wal_event_id": "21683ee42091441aa65668480bb5b7dd",
+      "snapshot_equal": true,
+      "invariant_ok": true
+    },
+    "snapshot_equal": true
+  },
+  "storage_inventory": [
+    "checkpoints/state_g000001_1796056364.json",
+    "checkpoints/state_g000002_1796056364.json",
+    "mind.wal.jsonl",
+    "state.json"
+  ],
+  "verified": {
+    "cycle_1_completed": true,
+    "cycle_1_remembered": true,
+    "persist_1_valid": true,
+    "recovery_valid": true,
+    "snapshot_exact": true,
+    "experience_exact": true,
+    "cycle_2_completed": true,
+    "past_experience_available": true,
+    "new_experience_created": true,
+    "revision_created": true,
+    "next_step_proposed": true,
+    "no_winner": true,
+    "no_execution": true,
+    "no_canonical_claim": true,
+    "persist_2_valid": true,
+    "final_recovery_exact": true
+  }
+}
