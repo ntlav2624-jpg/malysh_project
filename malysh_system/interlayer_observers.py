@@ -41,6 +41,7 @@ DEFAULT_LAYERS = (
     "HistoricalHiveCortex",
     "HistoricalCortexPrime",
     "CognitiveFlow",
+    "ObserverField",
 )
 
 

@@ -51,6 +51,9 @@ from malysh_system.interlayer_observers import (
 from malysh_system.joint_choice import (
     integrate_joint_choice,
 )
+from malysh_system.observer_field_adapter import (
+    observe_context as observe_observer_field,
+)
 from malysh_system.protocols import OrganResult
 from malysh_system.swarm_omni import integrate_swarm_omni
 from malysh_system.thought_cycle import observe_o345
@@ -110,6 +113,9 @@ class MalyshThinkingCycle:
         hive_signal: Any = None,
         cortex_prime_signals: Any = None,
         cortex_prime_vector: Any = None,
+        observer_field_enabled: bool = True,
+        observer_field_count: int = 100,
+        observer_field_external_salience: Any = None,
     ) -> dict[str, Any]:
         """
         Execute a complete internal thinking cycle.
@@ -718,9 +724,188 @@ class MalyshThinkingCycle:
                 cross_layer_observation,
             )
 
+        # OBSERVER_FIELD_CYCLE_INTEGRATION_V1
+        #
+        # Observer Field now participates in the same Malysh as a
+        # bounded proposal organ. It publishes an observation and a
+        # separate proposal before Cognitive Flow freezes the current
+        # organ outputs.
+        #
+        # It cannot overwrite Human Layer branches, canonical state,
+        # execution state or transactions.
+        observer_field_canonical_before = deepcopy(
+            self.mind.canonical
+        )
+
+        observer_field_human_before = deepcopy(
+            self.mind.human
+        )
+
+        observer_field_main_before = deepcopy(
+            self.mind.main
+        )
+
+        observer_field_possible_before = deepcopy(
+            self.mind.possible
+        )
+
+        observer_field_salience = (
+            list(observer_field_external_salience)
+            if observer_field_external_salience
+            is not None
+            else [
+                0.0
+                for _ in data_values
+            ]
+        )
+
+        observer_field_context = {
+            "state": [
+                float(value)
+                for value in data_values
+            ],
+
+            "external_salience":
+                observer_field_salience,
+
+            "human_layer":
+                deepcopy(human_layer),
+
+            "primary":
+                deepcopy(self.mind.main),
+
+            "possible":
+                deepcopy(self.mind.possible),
+
+            "negative":
+                deepcopy(
+                    human_layer.get(
+                        "negative",
+                        [],
+                    )
+                ),
+
+            "unresolved":
+                deepcopy(unresolved),
+        }
+
+        observer_field_result = (
+            observe_observer_field(
+                observer_field_context,
+                observer_count=observer_field_count,
+                enabled=observer_field_enabled,
+            )
+        )
+
+        # Every status is visible. A degraded or disabled Observer
+        # Field does not stop the rest of the thinking cycle.
+        self.mind.observe(
+            "ObserverField",
+            observer_field_result,
+        )
+
+        self.mind.reflect(
+            "OBSERVER_FIELD_PROPOSAL",
+            {
+                "status":
+                    observer_field_result.get(
+                        "status"
+                    ),
+
+                "proposal":
+                    deepcopy(
+                        observer_field_result.get(
+                            "proposal"
+                        )
+                    ),
+
+                "request":
+                    deepcopy(
+                        observer_field_result.get(
+                            "request"
+                        )
+                    ),
+
+                "decision_authority":
+                    False,
+
+                "automatic_execution":
+                    False,
+
+                "state_write":
+                    False,
+
+                "state_commit":
+                    False,
+
+                "canonical_write":
+                    False,
+
+                "human_layer_write":
+                    False,
+            },
+        )
+
+        observer_field_preserved_canonical = (
+            self.mind.canonical
+            ==
+            observer_field_canonical_before
+        )
+
+        observer_field_preserved_human = (
+            self.mind.human
+            ==
+            observer_field_human_before
+            and
+            self.mind.main
+            ==
+            observer_field_main_before
+            and
+            self.mind.possible
+            ==
+            observer_field_possible_before
+        )
+
+        if not observer_field_preserved_canonical:
+            raise RuntimeError(
+                "Observer Field modified canonical state"
+            )
+
+        if not observer_field_preserved_human:
+            raise RuntimeError(
+                "Observer Field modified Human Layer"
+            )
+
+        cross_layer_observation[
+            "layers_seen"
+        ].append(
+            "ObserverField"
+        )
+
+        cross_layer_observation[
+            "observer_field_status"
+        ] = observer_field_result.get(
+            "status"
+        )
+
+        cross_layer_observation[
+            "observer_field_proposal_present"
+        ] = (
+            observer_field_result.get(
+                "proposal"
+            )
+            is not None
+        )
+
+        self.mind.reflect(
+            "KMBP_FULL_REFLECTIONS_PATTERN",
+            cross_layer_observation,
+        )
+
         # Existing Cognitive Flow receives real published outputs of
-        # the organs already active in this cycle. It does not execute
-        # organs or replace O345, Human Layer or JointChoice.
+        # the organs already active in this cycle, including Observer
+        # Field. It does not execute organs or replace O345, Human
+        # Layer or JointChoice.
         cognitive_flow_result = (
             integrate_cognitive_organ_bridge(
                 self.mind
@@ -871,6 +1056,11 @@ class MalyshThinkingCycle:
                     if historical_cortex_prime_result
                     is not None
                     else None
+                ),
+
+            "observer_field":
+                deepcopy(
+                    observer_field_result
                 ),
 
             "cognitive_flow":
@@ -1609,6 +1799,88 @@ class MalyshThinkingCycle:
                         canonical_after_o345
                     ),
 
+                "observer_field_status_valid":
+                    (
+                        observer_field_result.get(
+                            "status"
+                        )
+                        in {
+                            "ok",
+                            "disabled",
+                            "degraded",
+                        }
+                    ),
+
+                "observer_field_observed":
+                    (
+                        "ObserverField"
+                        in
+                        snapshot["observations"]
+                    ),
+
+                "observer_field_reflected":
+                    (
+                        "OBSERVER_FIELD_PROPOSAL"
+                        in
+                        snapshot["reflections"]
+                    ),
+
+                "observer_field_visible_to_interlayer":
+                    (
+                        "ObserverField"
+                        in
+                        interlayer_result.data[
+                            "frozen_layer_names"
+                        ]
+                    ),
+
+                "observer_field_canonical_preserved":
+                    observer_field_preserved_canonical,
+
+                "observer_field_human_preserved":
+                    observer_field_preserved_human,
+
+                "observer_field_no_authority":
+                    (
+                        observer_field_result[
+                            "decision_authority"
+                        ]
+                        is False
+                        and
+                        observer_field_result[
+                            "automatic_execution"
+                        ]
+                        is False
+                        and
+                        observer_field_result[
+                            "state_write"
+                        ]
+                        is False
+                        and
+                        observer_field_result[
+                            "state_commit"
+                        ]
+                        is False
+                        and
+                        observer_field_result[
+                            "canonical_write"
+                        ]
+                        is False
+                        and
+                        observer_field_result[
+                            "human_layer_write"
+                        ]
+                        is False
+                    ),
+
+                "observer_field_no_winner":
+                    (
+                        observer_field_result[
+                            "winner"
+                        ]
+                        is None
+                    ),
+
                 "cognitive_flow_verified":
                     (
                         cognitive_flow_result.status
@@ -1848,6 +2120,9 @@ def run_thinking_cycle(
     hive_signal: Any = None,
     cortex_prime_signals: Any = None,
     cortex_prime_vector: Any = None,
+    observer_field_enabled: bool = True,
+    observer_field_count: int = 100,
+    observer_field_external_salience: Any = None,
 ) -> dict[str, Any]:
     """
     Convenience entry point for one integrated thinking cycle.
@@ -1872,6 +2147,11 @@ def run_thinking_cycle(
         hive_signal=hive_signal,
         cortex_prime_signals=cortex_prime_signals,
         cortex_prime_vector=cortex_prime_vector,
+        observer_field_enabled=observer_field_enabled,
+        observer_field_count=observer_field_count,
+        observer_field_external_salience=(
+            observer_field_external_salience
+        ),
     )
 
     if not all(
