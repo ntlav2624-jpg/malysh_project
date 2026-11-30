@@ -342,6 +342,373 @@ def _collect_unresolved(
     return result
 
 
+# OBSERVER_FIELD_JOINT_CHOICE_V1
+def _observer_field_material(
+    snapshot: Mapping[str, Any],
+) -> dict[str, Any]:
+    """
+    Recover Observer Field proposal material from the frozen MindState.
+
+    The material is advisory evidence. It does not become a vote,
+    winner, execution command or canonical claim.
+    """
+
+    observations = snapshot.get(
+        "observations",
+        {},
+    )
+
+    reflections = snapshot.get(
+        "reflections",
+        {},
+    )
+
+    observation = deepcopy(
+        observations.get(
+            "ObserverField",
+            {},
+        )
+    )
+
+    reflection = deepcopy(
+        reflections.get(
+            "OBSERVER_FIELD_PROPOSAL",
+            {},
+        )
+    )
+
+    proposal = reflection.get(
+        "proposal"
+    )
+
+    request = reflection.get(
+        "request"
+    )
+
+    if proposal is None:
+        proposal = observation.get(
+            "proposal"
+        )
+
+    if request is None:
+        request = observation.get(
+            "request"
+        )
+
+    if not isinstance(proposal, Mapping):
+        proposal = {}
+
+    if not isinstance(request, Mapping):
+        request = {}
+
+    possible_candidates = deepcopy(
+        proposal.get(
+            "possible_candidates",
+            [],
+        )
+    )
+
+    minority_signals = deepcopy(
+        proposal.get(
+            "minority_signals",
+            [],
+        )
+    )
+
+    blind_zones = deepcopy(
+        proposal.get(
+            "blind_zones",
+            [],
+        )
+    )
+
+    communication_effect = deepcopy(
+        proposal.get(
+            "communication_effect",
+            {},
+        )
+    )
+
+    request_reasons = deepcopy(
+        request.get(
+            "reasons",
+            [],
+        )
+    )
+
+    if not isinstance(
+        possible_candidates,
+        list,
+    ):
+        possible_candidates = [
+            possible_candidates
+        ]
+
+    if not isinstance(
+        minority_signals,
+        list,
+    ):
+        minority_signals = [
+            minority_signals
+        ]
+
+    if not isinstance(
+        blind_zones,
+        list,
+    ):
+        blind_zones = [
+            blind_zones
+        ]
+
+    if not isinstance(
+        request_reasons,
+        list,
+    ):
+        request_reasons = [
+            request_reasons
+        ]
+
+    available = bool(
+        observation
+        or
+        reflection
+    )
+
+    return {
+        "available":
+            available,
+
+        "status":
+            observation.get(
+                "status",
+                reflection.get(
+                    "status"
+                ),
+            ),
+
+        "possible_candidates":
+            possible_candidates,
+
+        "minority_signals":
+            minority_signals,
+
+        "blind_zones":
+            blind_zones,
+
+        "communication_effect":
+            communication_effect,
+
+        "request": {
+            "requested":
+                request.get(
+                    "requested"
+                )
+                is True,
+
+            "reasons":
+                request_reasons,
+
+            "external_action":
+                request.get(
+                    "external_action",
+                    False,
+                ),
+
+            "canonical_write":
+                request.get(
+                    "canonical_write",
+                    False,
+                ),
+        },
+
+        "vote_weight":
+            None,
+
+        "winner":
+            None,
+
+        "decision_authority":
+            False,
+
+        "automatic_execution":
+            False,
+
+        "canonical_claim":
+            False,
+
+        "may_replace_existing_branches":
+            False,
+    }
+
+
+def _observer_field_support(
+    material: Mapping[str, Any],
+) -> list[dict[str, Any]]:
+    if not material.get(
+        "available"
+    ):
+        return []
+
+    support = [
+        {
+            "source":
+                "ObserverField",
+
+            "kind":
+                "observer_field_proposal",
+
+            "shape":
+                _shape(material),
+
+            "possible_candidate_count":
+                len(
+                    material.get(
+                        "possible_candidates",
+                        [],
+                    )
+                ),
+
+            "minority_signal_count":
+                len(
+                    material.get(
+                        "minority_signals",
+                        [],
+                    )
+                ),
+
+            "blind_zone_count":
+                len(
+                    material.get(
+                        "blind_zones",
+                        [],
+                    )
+                ),
+
+            "vote_weight":
+                None,
+
+            "winner":
+                None,
+        }
+    ]
+
+    for item in material.get(
+        "minority_signals",
+        [],
+    ):
+        support.append(
+            {
+                "source":
+                    "ObserverField:minority",
+
+                "kind":
+                    "minority_signal",
+
+                "shape":
+                    _shape(item),
+
+                "value":
+                    deepcopy(item),
+
+                "vote_weight":
+                    None,
+
+                "winner":
+                    None,
+            }
+        )
+
+    return support
+
+
+def _observer_field_unresolved(
+    material: Mapping[str, Any],
+) -> list[dict[str, Any]]:
+    result = []
+
+    for item in material.get(
+        "possible_candidates",
+        [],
+    ):
+        result.append(
+            {
+                "type":
+                    "observer_field_possible",
+
+                "source":
+                    "ObserverField",
+
+                "value":
+                    deepcopy(item),
+
+                "revisable":
+                    True,
+
+                "execution_authorized":
+                    False,
+            }
+        )
+
+    for axis in material.get(
+        "blind_zones",
+        [],
+    ):
+        result.append(
+            {
+                "type":
+                    "observer_field_blind_zone",
+
+                "source":
+                    "ObserverField",
+
+                "axis":
+                    deepcopy(axis),
+
+                "reobservation_requested":
+                    True,
+
+                "execution_authorized":
+                    False,
+            }
+        )
+
+    request = material.get(
+        "request",
+        {},
+    )
+
+    if request.get(
+        "requested"
+    ):
+        for reason in request.get(
+            "reasons",
+            [],
+        ):
+            result.append(
+                {
+                    "type":
+                        "observer_field_reobservation",
+
+                    "source":
+                        "ObserverField",
+
+                    "reason":
+                        deepcopy(reason),
+
+                    "safe_internal_request":
+                        True,
+
+                    "external_action":
+                        False,
+
+                    "canonical_write":
+                        False,
+                }
+            )
+
+    return result
+
+
 def compute_joint_choice(
     snapshot: Mapping[str, Any],
     interlayer_result: Mapping[str, Any],
@@ -393,6 +760,24 @@ def compute_joint_choice(
     support = _collect_support(
         frozen_snapshot,
         frozen_interlayer,
+    )
+
+    observer_field_material = (
+        _observer_field_material(
+            frozen_snapshot
+        )
+    )
+
+    support.extend(
+        _observer_field_support(
+            observer_field_material
+        )
+    )
+
+    unresolved.extend(
+        _observer_field_unresolved(
+            observer_field_material
+        )
     )
 
     debate_state = (
@@ -498,6 +883,9 @@ def compute_joint_choice(
 
         "support":
             support,
+
+        "observer_field":
+            observer_field_material,
 
         "contradictions":
             contradictions,
@@ -621,6 +1009,58 @@ def validate_joint_choice(
 
         "possible_preserved":
             possible_preserved,
+
+        "observer_field_no_vote_weight":
+            (
+                result.get(
+                    "observer_field",
+                    {},
+                ).get(
+                    "vote_weight"
+                )
+                is None
+            ),
+
+        "observer_field_no_winner":
+            (
+                result.get(
+                    "observer_field",
+                    {},
+                ).get(
+                    "winner"
+                )
+                is None
+            ),
+
+        "observer_field_no_authority":
+            (
+                result.get(
+                    "observer_field",
+                    {},
+                ).get(
+                    "decision_authority"
+                )
+                is False
+                and
+                result.get(
+                    "observer_field",
+                    {},
+                ).get(
+                    "automatic_execution"
+                )
+                is False
+            ),
+
+        "observer_field_no_branch_replacement":
+            (
+                result.get(
+                    "observer_field",
+                    {},
+                ).get(
+                    "may_replace_existing_branches"
+                )
+                is False
+            ),
 
         "no_majority_vote":
             deliberation.get(
