@@ -1,0 +1,717 @@
+{
+  "input_context": {
+    "state": [
+      0.15,
+      0.75,
+      0.3,
+      0.55,
+      0.2
+    ],
+    "external_salience": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "primary": [
+      "existing_primary"
+    ],
+    "possible": [
+      "existing_possible"
+    ],
+    "negative": [
+      "existing_negative"
+    ],
+    "unresolved": [
+      "existing_unresolved"
+    ],
+    "source": "practical_integration_test"
+  },
+  "context_unchanged": true,
+  "observer_field_result": {
+    "schema": "malysh.observer-field.organ.v1",
+    "status": "ok",
+    "report": {
+      "schema": "malysh.observer-field.experiment.v0.1",
+      "provenance": {
+        "implementation_status": "new_hypothesis",
+        "recovered_memory": false,
+        "revisable": true,
+        "integration_status": "isolated_experiment"
+      },
+      "independent": {
+        "count": 100,
+        "centroid": [
+          0.12725582664309326,
+          0.3275571770374739,
+          0.162627584971902,
+          0.21946752371719344,
+          0.16309188763033744
+        ],
+        "entropy": 1.5518996992377967,
+        "clusters": [
+          {
+            "cluster_id": "cluster_0000",
+            "size": 44,
+            "mass": 0.44,
+            "centroid": [
+              0.1344276314512773,
+              0.29314656773449493,
+              0.17086006452999677,
+              0.22949004703578335,
+              0.17207568924844763
+            ],
+            "observer_ids": [
+              "observer_00000000",
+              "observer_00000002",
+              "observer_00000004",
+              "observer_00000006",
+              "observer_00000013",
+              "observer_00000015",
+              "observer_00000017",
+              "observer_00000019",
+              "observer_00000023",
+              "observer_00000025",
+              "observer_00000026",
+              "observer_00000028",
+              "observer_00000030",
+              "observer_00000032",
+              "observer_00000034",
+              "observer_00000036",
+              "observer_00000038",
+              "observer_00000039",
+              "observer_00000041",
+              "observer_00000042",
+              "observer_00000043",
+              "observer_00000045",
+              "observer_00000047",
+              "observer_00000049",
+              "observer_00000054",
+              "observer_00000056",
+              "observer_00000058",
+              "observer_00000060",
+              "observer_00000062",
+              "observer_00000065",
+              "observer_00000066",
+              "observer_00000069",
+              "observer_00000071",
+              "observer_00000073",
+              "observer_00000075",
+              "observer_00000082",
+              "observer_00000084",
+              "observer_00000086",
+              "observer_00000090",
+              "observer_00000092",
+              "observer_00000093",
+              "observer_00000095",
+              "observer_00000097",
+              "observer_00000099"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0001",
+            "size": 32,
+            "mass": 0.32,
+            "centroid": [
+              0.12343570063378459,
+              0.3466479975515827,
+              0.1584822107959566,
+              0.21340506090562075,
+              0.15802903011305533
+            ],
+            "observer_ids": [
+              "observer_00000001",
+              "observer_00000008",
+              "observer_00000010",
+              "observer_00000012",
+              "observer_00000014",
+              "observer_00000018",
+              "observer_00000020",
+              "observer_00000021",
+              "observer_00000024",
+              "observer_00000027",
+              "observer_00000029",
+              "observer_00000033",
+              "observer_00000040",
+              "observer_00000044",
+              "observer_00000048",
+              "observer_00000051",
+              "observer_00000053",
+              "observer_00000055",
+              "observer_00000057",
+              "observer_00000061",
+              "observer_00000064",
+              "observer_00000068",
+              "observer_00000072",
+              "observer_00000074",
+              "observer_00000077",
+              "observer_00000079",
+              "observer_00000081",
+              "observer_00000085",
+              "observer_00000087",
+              "observer_00000088",
+              "observer_00000094",
+              "observer_00000096"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0002",
+            "size": 15,
+            "mass": 0.15,
+            "centroid": [
+              0.11690566106243552,
+              0.39023610010924764,
+              0.1480427561452018,
+              0.1993756191916169,
+              0.1454398634914982
+            ],
+            "observer_ids": [
+              "observer_00000003",
+              "observer_00000005",
+              "observer_00000007",
+              "observer_00000009",
+              "observer_00000016",
+              "observer_00000031",
+              "observer_00000035",
+              "observer_00000037",
+              "observer_00000046",
+              "observer_00000050",
+              "observer_00000059",
+              "observer_00000063",
+              "observer_00000070",
+              "observer_00000076",
+              "observer_00000098"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0003",
+            "size": 3,
+            "mass": 0.03,
+            "centroid": [
+              0.11066483326939508,
+              0.4288704822761924,
+              0.1345148103197038,
+              0.1948335009801749,
+              0.1311163731545338
+            ],
+            "observer_ids": [
+              "observer_00000011",
+              "observer_00000022",
+              "observer_00000089"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0004",
+            "size": 5,
+            "mass": 0.05,
+            "centroid": [
+              0.135355479871997,
+              0.24857932586747947,
+              0.18269122822357978,
+              0.24546047831619328,
+              0.18791348772075045
+            ],
+            "observer_ids": [
+              "observer_00000052",
+              "observer_00000067",
+              "observer_00000078",
+              "observer_00000080",
+              "observer_00000091"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0005",
+            "size": 1,
+            "mass": 0.01,
+            "centroid": [
+              0.09846764506731585,
+              0.38148322397427153,
+              0.13584299814469203,
+              0.2177911707692675,
+              0.1664149620444531
+            ],
+            "observer_ids": [
+              "observer_00000083"
+            ],
+            "minority_preserved": true
+          }
+        ],
+        "blind_zones": []
+      },
+      "connected": {
+        "count": 100,
+        "centroid": [
+          0.1233564740566706,
+          0.33831791149374346,
+          0.15940783488685878,
+          0.21903419961548162,
+          0.15988357994724547
+        ],
+        "entropy": 1.543248209770668,
+        "clusters": [
+          {
+            "cluster_id": "cluster_0000",
+            "size": 38,
+            "mass": 0.38,
+            "centroid": [
+              0.13070205746388816,
+              0.29820285883105513,
+              0.16878844755728328,
+              0.2309534357875109,
+              0.17135320036026255
+            ],
+            "observer_ids": [
+              "observer_00000000",
+              "observer_00000013",
+              "observer_00000015",
+              "observer_00000017",
+              "observer_00000019",
+              "observer_00000025",
+              "observer_00000026",
+              "observer_00000028",
+              "observer_00000030",
+              "observer_00000034",
+              "observer_00000036",
+              "observer_00000039",
+              "observer_00000041",
+              "observer_00000042",
+              "observer_00000043",
+              "observer_00000045",
+              "observer_00000047",
+              "observer_00000049",
+              "observer_00000054",
+              "observer_00000056",
+              "observer_00000058",
+              "observer_00000060",
+              "observer_00000062",
+              "observer_00000065",
+              "observer_00000066",
+              "observer_00000067",
+              "observer_00000069",
+              "observer_00000071",
+              "observer_00000073",
+              "observer_00000075",
+              "observer_00000082",
+              "observer_00000084",
+              "observer_00000086",
+              "observer_00000090",
+              "observer_00000093",
+              "observer_00000095",
+              "observer_00000097",
+              "observer_00000099"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0001",
+            "size": 35,
+            "mass": 0.35,
+            "centroid": [
+              0.1203974576061607,
+              0.35413967601057816,
+              0.15618896926463977,
+              0.2135836795195256,
+              0.1556902175990958
+            ],
+            "observer_ids": [
+              "observer_00000001",
+              "observer_00000008",
+              "observer_00000010",
+              "observer_00000012",
+              "observer_00000014",
+              "observer_00000018",
+              "observer_00000021",
+              "observer_00000023",
+              "observer_00000024",
+              "observer_00000027",
+              "observer_00000029",
+              "observer_00000031",
+              "observer_00000032",
+              "observer_00000033",
+              "observer_00000038",
+              "observer_00000040",
+              "observer_00000044",
+              "observer_00000048",
+              "observer_00000051",
+              "observer_00000053",
+              "observer_00000055",
+              "observer_00000057",
+              "observer_00000061",
+              "observer_00000064",
+              "observer_00000068",
+              "observer_00000072",
+              "observer_00000077",
+              "observer_00000079",
+              "observer_00000081",
+              "observer_00000085",
+              "observer_00000087",
+              "observer_00000088",
+              "observer_00000092",
+              "observer_00000094",
+              "observer_00000096"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0002",
+            "size": 3,
+            "mass": 0.03,
+            "centroid": [
+              0.14439259705460358,
+              0.2974423598699731,
+              0.1759897473126846,
+              0.22459473959049367,
+              0.1575805561722451
+            ],
+            "observer_ids": [
+              "observer_00000002",
+              "observer_00000004",
+              "observer_00000006"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0003",
+            "size": 18,
+            "mass": 0.18,
+            "centroid": [
+              0.1102507376559284,
+              0.4105795524066893,
+              0.14160848643623997,
+              0.19752155285673967,
+              0.14003967064440265
+            ],
+            "observer_ids": [
+              "observer_00000003",
+              "observer_00000007",
+              "observer_00000009",
+              "observer_00000011",
+              "observer_00000016",
+              "observer_00000020",
+              "observer_00000022",
+              "observer_00000035",
+              "observer_00000037",
+              "observer_00000046",
+              "observer_00000050",
+              "observer_00000059",
+              "observer_00000063",
+              "observer_00000070",
+              "observer_00000074",
+              "observer_00000076",
+              "observer_00000089",
+              "observer_00000098"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0004",
+            "size": 1,
+            "mass": 0.01,
+            "centroid": [
+              0.13176774936041266,
+              0.38015513031073495,
+              0.14876223331768182,
+              0.2146817581641153,
+              0.12463312884705524
+            ],
+            "observer_ids": [
+              "observer_00000005"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0005",
+            "size": 4,
+            "mass": 0.04,
+            "centroid": [
+              0.12803457481971747,
+              0.2609129214568201,
+              0.17584509974945678,
+              0.24795846921581713,
+              0.18724893475818846
+            ],
+            "observer_ids": [
+              "observer_00000052",
+              "observer_00000078",
+              "observer_00000080",
+              "observer_00000091"
+            ],
+            "minority_preserved": true
+          },
+          {
+            "cluster_id": "cluster_0006",
+            "size": 1,
+            "mass": 0.01,
+            "centroid": [
+              0.09346108821388094,
+              0.39862801435567685,
+              0.13114392714083886,
+              0.2160728132191772,
+              0.16069415707042609
+            ],
+            "observer_ids": [
+              "observer_00000083"
+            ],
+            "minority_preserved": true
+          }
+        ],
+        "blind_zones": []
+      },
+      "effects": {
+        "social_l1_drift": 0.021521468912539227,
+        "winner": null,
+        "automatic_consensus": false,
+        "minority_clusters_preserved": true
+      },
+      "decision_authority": false,
+      "automatic_execution": false,
+      "state_write": false,
+      "state_commit": false,
+      "canonical_write": false,
+      "invariants": {
+        "isolated_experiment": true,
+        "new_hypothesis": true,
+        "not_recovered_heritage": true,
+        "no_winner": true,
+        "no_automatic_consensus": true,
+        "minority_preserved": true,
+        "no_decision_authority": true,
+        "no_execution": true,
+        "no_state_write": true,
+        "no_state_commit": true,
+        "no_canonical_write": true
+      },
+      "invariant_ok": true
+    },
+    "proposal": {
+      "source": "observer_field",
+      "status": "proposal",
+      "primary_candidate": null,
+      "possible_candidates": [
+        {
+          "kind": "communication_effect",
+          "value": 0.021521468912539227,
+          "claim": "communication changed the observation field"
+        }
+      ],
+      "minority_signals": [
+        {
+          "cluster_id": "cluster_0000",
+          "mass": 0.44,
+          "centroid": [
+            0.1344276314512773,
+            0.29314656773449493,
+            0.17086006452999677,
+            0.22949004703578335,
+            0.17207568924844763
+          ],
+          "observer_ids": [
+            "observer_00000000",
+            "observer_00000002",
+            "observer_00000004",
+            "observer_00000006",
+            "observer_00000013",
+            "observer_00000015",
+            "observer_00000017",
+            "observer_00000019",
+            "observer_00000023",
+            "observer_00000025",
+            "observer_00000026",
+            "observer_00000028",
+            "observer_00000030",
+            "observer_00000032",
+            "observer_00000034",
+            "observer_00000036",
+            "observer_00000038",
+            "observer_00000039",
+            "observer_00000041",
+            "observer_00000042",
+            "observer_00000043",
+            "observer_00000045",
+            "observer_00000047",
+            "observer_00000049",
+            "observer_00000054",
+            "observer_00000056",
+            "observer_00000058",
+            "observer_00000060",
+            "observer_00000062",
+            "observer_00000065",
+            "observer_00000066",
+            "observer_00000069",
+            "observer_00000071",
+            "observer_00000073",
+            "observer_00000075",
+            "observer_00000082",
+            "observer_00000084",
+            "observer_00000086",
+            "observer_00000090",
+            "observer_00000092",
+            "observer_00000093",
+            "observer_00000095",
+            "observer_00000097",
+            "observer_00000099"
+          ]
+        },
+        {
+          "cluster_id": "cluster_0001",
+          "mass": 0.32,
+          "centroid": [
+            0.12343570063378459,
+            0.3466479975515827,
+            0.1584822107959566,
+            0.21340506090562075,
+            0.15802903011305533
+          ],
+          "observer_ids": [
+            "observer_00000001",
+            "observer_00000008",
+            "observer_00000010",
+            "observer_00000012",
+            "observer_00000014",
+            "observer_00000018",
+            "observer_00000020",
+            "observer_00000021",
+            "observer_00000024",
+            "observer_00000027",
+            "observer_00000029",
+            "observer_00000033",
+            "observer_00000040",
+            "observer_00000044",
+            "observer_00000048",
+            "observer_00000051",
+            "observer_00000053",
+            "observer_00000055",
+            "observer_00000057",
+            "observer_00000061",
+            "observer_00000064",
+            "observer_00000068",
+            "observer_00000072",
+            "observer_00000074",
+            "observer_00000077",
+            "observer_00000079",
+            "observer_00000081",
+            "observer_00000085",
+            "observer_00000087",
+            "observer_00000088",
+            "observer_00000094",
+            "observer_00000096"
+          ]
+        },
+        {
+          "cluster_id": "cluster_0002",
+          "mass": 0.15,
+          "centroid": [
+            0.11690566106243552,
+            0.39023610010924764,
+            0.1480427561452018,
+            0.1993756191916169,
+            0.1454398634914982
+          ],
+          "observer_ids": [
+            "observer_00000003",
+            "observer_00000005",
+            "observer_00000007",
+            "observer_00000009",
+            "observer_00000016",
+            "observer_00000031",
+            "observer_00000035",
+            "observer_00000037",
+            "observer_00000046",
+            "observer_00000050",
+            "observer_00000059",
+            "observer_00000063",
+            "observer_00000070",
+            "observer_00000076",
+            "observer_00000098"
+          ]
+        },
+        {
+          "cluster_id": "cluster_0003",
+          "mass": 0.03,
+          "centroid": [
+            0.11066483326939508,
+            0.4288704822761924,
+            0.1345148103197038,
+            0.1948335009801749,
+            0.1311163731545338
+          ],
+          "observer_ids": [
+            "observer_00000011",
+            "observer_00000022",
+            "observer_00000089"
+          ]
+        },
+        {
+          "cluster_id": "cluster_0004",
+          "mass": 0.05,
+          "centroid": [
+            0.135355479871997,
+            0.24857932586747947,
+            0.18269122822357978,
+            0.24546047831619328,
+            0.18791348772075045
+          ],
+          "observer_ids": [
+            "observer_00000052",
+            "observer_00000067",
+            "observer_00000078",
+            "observer_00000080",
+            "observer_00000091"
+          ]
+        },
+        {
+          "cluster_id": "cluster_0005",
+          "mass": 0.01,
+          "centroid": [
+            0.09846764506731585,
+            0.38148322397427153,
+            0.13584299814469203,
+            0.2177911707692675,
+            0.1664149620444531
+          ],
+          "observer_ids": [
+            "observer_00000083"
+          ]
+        }
+      ],
+      "blind_zones": [],
+      "communication_effect": {
+        "l1_drift": 0.021521468912539227,
+        "independent_entropy": 1.5518996992377967,
+        "connected_entropy": 1.543248209770668
+      },
+      "confidence": "observational_only",
+      "provenance": {
+        "implementation_status": "new_hypothesis",
+        "recovered_memory": false,
+        "revisable": true,
+        "integration_status": "isolated_experiment"
+      },
+      "may_replace_existing_branches": false
+    },
+    "request": {
+      "kind": "safe_internal_reobservation",
+      "requested": true,
+      "reasons": [
+        "preserve_and_recheck_minority_signals",
+        "compare_independent_and_connected_fields"
+      ],
+      "external_action": false,
+      "canonical_write": false
+    },
+    "error": null,
+    "winner": null,
+    "decision_authority": false,
+    "automatic_execution": false,
+    "state_write": false,
+    "state_commit": false,
+    "canonical_write": false,
+    "human_layer_write": false
+  }
+}
