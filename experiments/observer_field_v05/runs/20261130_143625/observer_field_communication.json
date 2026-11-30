@@ -1,0 +1,196 @@
+{
+  "schema": "malysh.observer-field.communication-geometry.v0.5",
+  "provenance": {
+    "implementation_status": "new_hypothesis",
+    "recovered_memory": false,
+    "integration_status": "isolated_acceptance_experiment"
+  },
+  "configuration": {
+    "count": 1000,
+    "seed": 345,
+    "bandwidth": 0.08,
+    "budget": 0.1,
+    "noise": 0.01,
+    "minority_size": 50
+  },
+  "signals": {
+    "aligned": [
+      0.015295814303440194,
+      0.027640635601686094,
+      0.017943080249857732,
+      0.022791188248390472,
+      0.01632928159662551
+    ],
+    "anti_aligned": [
+      -0.015295814303440194,
+      -0.027640635601686094,
+      -0.017943080249857732,
+      -0.022791188248390472,
+      -0.01632928159662551
+    ],
+    "random": [
+      0.015079627104638012,
+      -0.027535548707151407,
+      0.027832140176623717,
+      -0.022184417278211896,
+      -0.007368266733374981
+    ],
+    "minority": [
+      0.012594902274473147,
+      0.03739398623893871,
+      0.012995538595876441,
+      0.026451043106837088,
+      0.010564529783874628
+    ],
+    "cluster_a": [
+      0.03333333333333333,
+      0.0,
+      0.03333333333333333,
+      0.0,
+      0.03333333333333333
+    ],
+    "cluster_b": [
+      0.0,
+      0.05,
+      0.0,
+      0.05,
+      0.0
+    ],
+    "adversarial": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1
+    ]
+  },
+  "modes": {
+    "baseline": {
+      "count": 1000,
+      "centroid": [
+        0.15295814303440194,
+        0.2764063560168609,
+        0.17943080249857732,
+        0.2279118824839047,
+        0.1632928159662551
+      ],
+      "entropy": 1.5838312155519827,
+      "cluster_count": 14,
+      "preserved": 1000,
+      "blind_zones": []
+    },
+    "aligned": {
+      "count": 1000,
+      "centroid": [
+        0.15208527533052854,
+        0.2782026858103751,
+        0.17888434602995265,
+        0.22829205271447628,
+        0.16253564011466745
+      ],
+      "entropy": 1.582742208506204,
+      "cluster_count": 14,
+      "preserved": 1000,
+      "blind_zones": []
+    },
+    "anti_aligned": {
+      "count": 1000,
+      "centroid": [
+        0.15383254860662066,
+        0.27461540163350934,
+        0.17997492034253443,
+        0.22752728467062985,
+        0.16404984474670573
+      ],
+      "entropy": 1.5848967524449216,
+      "cluster_count": 14,
+      "preserved": 1000,
+      "blind_zones": []
+    },
+    "random": {
+      "count": 1000,
+      "centroid": [
+        0.1562322972899047,
+        0.2706991209956962,
+        0.18555773866504024,
+        0.22440414371575984,
+        0.16310669933359903
+      ],
+      "entropy": 1.5874164515629476,
+      "cluster_count": 14,
+      "preserved": 1000,
+      "blind_zones": []
+    },
+    "two_clusters": {
+      "count": 1000,
+      "centroid": [
+        0.15232722524139636,
+        0.2775232023369502,
+        0.17869848220022133,
+        0.2288297127172581,
+        0.16262137750417402
+      ],
+      "entropy": 1.5829568582366793,
+      "cluster_count": 20,
+      "preserved": 1000,
+      "blind_zones": []
+    },
+    "minority_source": {
+      "count": 1000,
+      "centroid": [
+        0.15288708512618127,
+        0.27661154132198595,
+        0.1793480071670453,
+        0.2279601325182215,
+        0.16319323386656595
+      ],
+      "entropy": 1.5837101436988659,
+      "cluster_count": 14,
+      "preserved": 1000,
+      "blind_zones": []
+    },
+    "adversarial": {
+      "count": 1000,
+      "centroid": [
+        0.1503939860585822,
+        0.27184405636732734,
+        0.17642331665628191,
+        0.22413547499433575,
+        0.17720316592347277
+      ],
+      "entropy": 1.5869147502950829,
+      "cluster_count": 14,
+      "preserved": 1000,
+      "blind_zones": []
+    }
+  },
+  "effects_l1": {
+    "aligned": 0.00435300004817149,
+    "anti_aligned": 0.004351104393252869,
+    "random": 0.018802180843931343,
+    "two_clusters": 0.0040693531068853595,
+    "minority_source": 0.0005068706788836919,
+    "adversarial": 0.027820699914435337
+  },
+  "winner": null,
+  "automatic_consensus": false,
+  "decision_authority": false,
+  "automatic_execution": false,
+  "state_write": false,
+  "state_commit": false,
+  "canonical_write": false,
+  "acceptance": {
+    "all_modes_distinct": true,
+    "minority_signal_measurable": true,
+    "adversarial_signal_measurable": true,
+    "anti_aligned_differs_from_aligned": true,
+    "all_observers_preserved": true,
+    "no_winner": true,
+    "no_consensus": true,
+    "no_decision_authority": true,
+    "no_execution": true,
+    "no_state_write": true,
+    "no_canonical_write": true
+  },
+  "acceptance_ok": true
+}
